@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tajný Ježíšek 2026 | Vánoční expres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Vánoční městečko se skřítky, polární září, meteoritem, Pikachuem a svalovcem (čisté inline SVG) -->
+  <div class="bg-scene" id="bg-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14060b" />
+          <stop offset="50%" stop-color="#2c0f17" />
+          <stop offset="82%" stop-color="#58232d" />
+          <stop offset="100%" stop-color="#220c12" />
+        </linearGradient>
+
+        <radialGradient id="horizonGlow" cx="50%" cy="88%" r="55%">
+          <stop offset="0%" stop-color="#c97a49" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#8b3b36" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#8b3b36" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Rozsvícená záře nad celým městem po blesku -->
+        <radialGradient id="townLitGlow" cx="50%" cy="84%" r="60%">
+          <stop offset="0%" stop-color="#ffe082" stop-opacity="0.58" />
+          <stop offset="45%" stop-color="#ffaa4c" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#ffaa4c" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f7e4b6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#f7e4b6" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd578" stop-opacity="0.9" />
+          <stop offset="45%" stop-color="#f0aa43" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#f0aa43" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="snowSlope" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c565a" />
+          <stop offset="35%" stop-color="#432229" />
+          <stop offset="100%" stop-color="#1b080d" />
+        </linearGradient>
+
+        <!-- Polární záře -->
+        <linearGradient id="auroraGreen" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#22f29c" stop-opacity="0" />
+          <stop offset="32%" stop-color="#22f29c" stop-opacity="0.72" />
+          <stop offset="68%" stop-color="#35e8ff" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#a259ff" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="auroraViolet" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#2cf5b5" stop-opacity="0" />
+          <stop offset="40%" stop-color="#38d9ff" stop-opacity="0.52" />
+          <stop offset="72%" stop-color="#b76bff" stop-opacity="0.58" />
+          <stop offset="100%" stop-color="#ff66c4" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="meteorTailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.95" />
+          <stop offset="30%" stop-color="#ff9933" stop-opacity="0.78" />
+          <stop offset="70%" stop-color="#d93829" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#d93829" stop-opacity="0" />
+        </linearGradient>
+
+        <radialGradient id="craterGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffbb55" stop-opacity="0.85" />
+          <stop offset="55%" stop-color="#e04f2a" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#e04f2a" stop-opacity="0" />
+        </radialGradient>
+
+        <filter id="auroraBlur" x="-15%" y="-25%" width="130%" height="150%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+
+        <filter id="boltGlow" x="-40%" y="-20%" width="180%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <mask id="moonMask">
+          <rect x="1120" y="80" width="120" height="120" fill="#ffffff" />
+          <circle cx="1194" cy="134" r="24" fill="#000000" />
+        </mask>
+      </defs>
+
+      <!-- Obloha -->
+      <rect width="1440" height="900" fill="url(#skyGrad)" />
+      <ellipse cx="720" cy="790" rx="820" ry="200" fill="url(#horizonGlow)" />
+
+      <!-- Polární záře (objeví se po blesku od Pikachua) -->
+      <g class="aurora-layer" id="aurora-layer" filter="url(#auroraBlur)">
+        <path class="aurora-ribbon aurora-ribbon--1"
+          d="M-80,470 C140,300 320,410 540,260 C770,115 980,320 1210,190 C1340,125 1440,185 1540,150 L1540,460 C1330,410 1160,520 940,420 C720,325 510,515 280,455 C120,415 20,510 -80,530 Z"
+          fill="url(#auroraGreen)" />
+        <path class="aurora-ribbon aurora-ribbon--2"
+          d="M-60,360 C190,190 410,330 670,185 C900,65 1130,275 1380,140 L1520,110 L1520,395 C1280,365 1090,460 850,355 C600,250 380,435 160,385 C50,360 -20,415 -60,440 Z"
+          fill="url(#auroraViolet)" />
+        <path class="aurora-ribbon aurora-ribbon--3"
+          d="M60,520 C270,390 480,465 730,330 C960,210 1180,380 1440,260 L1500,490 C1230,480 1010,565 770,490 C520,415 290,560 60,565 Z"
+          fill="url(#auroraGreen)" opacity="0.65" />
+      </g>
+
+      <!-- Měsíc -->
+      <circle cx="1180" cy="145" r="88" fill="url(#moonGlow)" />
+      <circle cx="1180" cy="145" r="29" fill="#f5e2b5" mask="url(#moonMask)" />
+
+      <!-- Hvězdy -->
+      <g fill="#f6e6c4">
+        <circle class="star star--1" cx="95" cy="92" r="1.8" />
+        <circle class="star star--2" cx="195" cy="170" r="1.3" />
+        <circle class="star star--3" cx="280" cy="74" r="2" />
+        <circle class="star star--1" cx="370" cy="220" r="1.4" />
+        <circle class="star star--2" cx="465" cy="110" r="1.6" />
+        <circle class="star star--3" cx="560" cy="260" r="1.2" />
+        <circle class="star star--1" cx="670" cy="82" r="1.9" />
+        <circle class="star star--2" cx="780" cy="185" r="1.3" />
+        <circle class="star star--3" cx="890" cy="68" r="2.1" />
+        <circle class="star star--1" cx="965" cy="235" r="1.4" />
+        <circle class="star star--2" cx="1065" cy="108" r="1.6" />
+        <circle class="star star--3" cx="1295" cy="88" r="1.8" />
+        <circle class="star star--1" cx="1385" cy="210" r="1.5" />
+        <circle class="star star--2" cx="125" cy="310" r="1.2" />
+        <circle class="star star--3" cx="1325" cy="325" r="1.4" />
+        <circle class="star star--1" cx="64" cy="410" r="1.5" />
+        <circle class="star star--2" cx="1395" cy="435" r="1.3" />
+      </g>
+
+      <!-- Záře celého rozsvíceného města po blesku -->
+      <ellipse class="town-bright-glow" cx="720" cy="770" rx="840" ry="225" fill="url(#townLitGlow)" />
+
+      <!-- Vzdálené kopce a smrky -->
+      <path d="M0,695 C200,635 420,660 660,700 C920,645 1170,630 1440,685 L1440,900 L0,900 Z" fill="#2a0f17" />
+      <g fill="#210b11">
+        <polygon points="75,655 58,695 92,695" />
+        <polygon points="75,638 62,668 88,668" />
+        <polygon points="315,655 300,692 330,692" />
+        <polygon points="315,638 304,666 326,666" />
+        <polygon points="1055,648 1038,688 1072,688" />
+        <polygon points="1055,630 1043,662 1067,662" />
+        <polygon points="1358,658 1342,698 1374,698" />
+      </g>
+
+      <!-- Střední sněhový svah za městečkem -->
+      <path d="M0,765 Q260,742 540,760 T1120,750 T1440,768 L1440,900 L0,900 Z" fill="#502c34" />
+
+      <!-- Kouř z komínů -->
+      <g fill="#e6d2c3" opacity="0.24">
+        <circle class="smoke smoke--1" cx="105" cy="628" r="7" />
+        <circle class="smoke smoke--2" cx="114" cy="608" r="10" />
+        <circle class="smoke smoke--1" cx="1290" cy="626" r="8" />
+        <circle class="smoke smoke--2" cx="1302" cy="604" r="11" />
+      </g>
+
+      <!-- Silueta vánočního městečka -->
+      <g class="town-buildings">
+        <!-- Levý domek 1 -->
+        <rect x="28" y="692" width="96" height="90" fill="#230c12" />
+        <rect x="96" y="642" width="14" height="32" fill="#230c12" />
+        <polygon points="18,694 76,642 134,694" fill="#1b080d" />
+        <path class="roof-snow" d="M18,694 L76,642 L134,694" fill="none" stroke="#d9c6b0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+        <g fill="#f4c76b">
+          <rect class="win" x="45" y="712" width="18" height="22" rx="2" />
+          <rect class="win" x="87" y="712" width="18" height="22" rx="2" />
+          <rect class="win" x="67" y="666" width="16" height="16" rx="8" />
+        </g>
+
+        <!-- Levý vyšší dům 2 -->
+        <rect x="132" y="672" width="88" height="110" fill="#2b1017" />
+        <polygon points="122,674 176,618 230,674" fill="#1c090e" />
+        <path class="roof-snow" d="M122,674 L176,618 L230,674" fill="none" stroke="#dfccb5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+        <g fill="#f6ce7c">
+          <rect class="win" x="148" y="692" width="16" height="20" rx="2" />
+          <rect class="win" x="188" y="692" width="16" height="20" rx="2" />
+          <rect class="win" x="148" y="728" width="16" height="20" rx="2" />
+          <rect class="win" x="188" y="728" width="16" height="20" rx="2" />
+        </g>
+
+        <!-- Malá chaloupka vlevo -->
+        <rect x="242" y="718" width="76" height="65" fill="#240d13" />
+        <polygon points="234,720 280,680 326,720" fill="#1a080c" />
+        <path class="roof-snow" d="M234,720 L280,680 L326,720" fill="none" stroke="#d5c1aa" stroke-width="4.5" stroke-linejoin="round" />
+        <rect class="win" x="258" y="736" width="16" height="18" rx="2" fill="#f3c163" />
+        <rect class="win" x="288" y="736" width="14" height="18" rx="2" fill="#e6a749" />
+
+        <!-- Nádražní věž s hodinami (Vánoční expres) -->
+        <rect x="442" y="716" width="152" height="68" fill="#240c12" />
+        <polygon points="434,718 518,684 602,718" fill="#1b080d" />
+        <path class="roof-snow" d="M434,718 L518,684 L602,718" fill="none" stroke="#d9c6b0" stroke-width="4.5" stroke-linejoin="round" />
+        <rect x="494" y="628" width="48" height="90" fill="#290f16" />
+        <polygon points="486,630 518,582 550,630" fill="#1a080c" />
+        <path class="roof-snow" d="M486,630 L518,582 L550,630" fill="none" stroke="#dfc9b0" stroke-width="4" stroke-linejoin="round" />
+        <circle class="win" cx="518" cy="656" r="13" fill="#f5d58c" />
+        <line x1="518" y1="656" x2="518" y2="665" stroke="#290f16" stroke-width="2" stroke-linecap="round" />
+        <line x1="518" y1="656" x2="518" y2="646" stroke="#290f16" stroke-width="1.6" stroke-linecap="round" />
+        <g fill="#f4c76b">
+          <rect class="win" x="458" y="734" width="18" height="22" rx="2" />
+          <rect class="win" x="560" y="734" width="18" height="22" rx="2" />
+        </g>
+
+        <!-- Středopravé domky -->
+        <rect x="852" y="714" width="74" height="68" fill="#240d13" />
+        <polygon points="844,716 889,676 934,716" fill="#1a080c" />
+        <path class="roof-snow" d="M844,716 L889,676 L934,716" fill="none" stroke="#d9c6b0" stroke-width="4.5" stroke-linejoin="round" />
+        <rect class="win" x="866" y="732" width="16" height="18" rx="2" fill="#f4c76b" />
+        <rect class="win" x="896" y="732" width="16" height="18" rx="2" fill="#f4c76b" />
+
+        <rect x="944" y="704" width="84" height="78" fill="#2b1017" />
+        <polygon points="936,706 986,662 1036,706" fill="#1a080c" />
+        <path class="roof-snow" d="M936,706 L986,662 L1036,706" fill="none" stroke="#dfccb5" stroke-width="4.5" stroke-linejoin="round" />
+        <rect class="win" x="960" y="722" width="16" height="20" rx="2" fill="#f6ce7c" />
+        <rect class="win" x="996" y="722" width="16" height="20" rx="2" fill="#e6a749" />
+
+        <!-- Kostelík / kaple vpravo -->
+        <rect x="1095" y="692" width="96" height="90" fill="#230c12" />
+        <polygon points="1086,694 1143,646 1200,694" fill="#1b080d" />
+        <path class="roof-snow" d="M1086,694 L1143,646 L1200,694" fill="none" stroke="#dfccb5" stroke-width="4.5" stroke-linejoin="round" />
+        <rect x="1127" y="622" width="32" height="44" fill="#260e14" />
+        <polygon points="1122,624 1143,562 1164,624" fill="#1a080c" />
+        <path class="bulb" d="M1143,548 L1145,556 L1153,558 L1145,560 L1143,568 L1141,560 L1133,558 L1141,556 Z" fill="#f5d58c" />
+        <path d="M1133,738 A10,10 0 0 1 1153,738 L1153,764 L1133,764 Z" class="win" fill="#f4c76b" />
+
+        <!-- Pravý domek 1 -->
+        <rect x="1216" y="696" width="92" height="86" fill="#2a1017" />
+        <rect x="1282" y="638" width="14" height="36" fill="#2a1017" />
+        <polygon points="1206,698 1262,648 1318,698" fill="#1b080d" />
+        <path class="roof-snow" d="M1206,698 L1262,648 L1318,698" fill="none" stroke="#d9c6b0" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#f6ce7c">
+          <rect class="win" x="1234" y="716" width="18" height="22" rx="2" />
+          <rect class="win" x="1274" y="716" width="18" height="22" rx="2" />
+        </g>
+
+        <!-- Pravý domek 2 -->
+        <rect x="1328" y="676" width="94" height="106" fill="#220c12" />
+        <polygon points="1318,678 1375,624 1432,678" fill="#1a080c" />
+        <path class="roof-snow" d="M1318,678 L1375,624 L1432,678" fill="none" stroke="#dfccb5" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#f4c76b">
+          <rect class="win" x="1348" y="698" width="16" height="20" rx="2" />
+          <rect class="win" x="1386" y="698" width="16" height="20" rx="2" />
+          <rect class="win" x="1367" y="734" width="16" height="22" rx="2" />
+        </g>
+      </g>
+
+      <!-- Řetěz světýlek mezi lampami -->
+      <g fill="none" stroke="#784f48" stroke-width="1.4">
+        <path d="M228,742 Q295,770 362,742" />
+        <path d="M1050,742 Q1125,770 1202,742" />
+      </g>
+      <g fill="#ffd883">
+        <circle class="bulb" cx="250" cy="750" r="2.8" />
+        <circle class="bulb" cx="274" cy="755" r="2.8" />
+        <circle class="bulb" cx="298" cy="756" r="2.8" />
+        <circle class="bulb" cx="322" cy="755" r="2.8" />
+        <circle class="bulb" cx="344" cy="750" r="2.8" />
+        <circle class="bulb" cx="1074" cy="750" r="2.8" />
+        <circle class="bulb" cx="1100" cy="755" r="2.8" />
+        <circle class="bulb" cx="1126" cy="756" r="2.8" />
+        <circle class="bulb" cx="1152" cy="755" r="2.8" />
+        <circle class="bulb" cx="1178" cy="750" r="2.8" />
+      </g>
+
+      <!-- Popředí: zasněžená cesta pro skřítky -->
+      <path d="M0,804 Q360,792 720,808 T1440,799 L1440,900 L0,900 Z" fill="url(#snowSlope)" />
+      <path d="M0,804 Q360,792 720,808 T1440,799" fill="none" stroke="#b89488" stroke-width="2" opacity="0.7" />
+
+      <!-- Vánoční stromeček u skřítků vpravo -->
+      <g transform="translate(1284, 822)">
+        <rect x="-4" y="-12" width="8" height="12" fill="#1b080d" />
+        <polygon points="0,-78 -24,-34 24,-34" fill="#1c382c" />
+        <polygon points="0,-58 -28,-12 28,-12" fill="#162d23" />
+        <path class="bulb" d="M0,-88 L2.4,-81 L9.5,-81 L3.7,-76.5 L5.9,-69.5 L0,-74 L-5.9,-69.5 L-3.7,-76.5 L-9.5,-81 L-2.4,-81 Z" fill="#f5d58c" />
+        <circle class="bulb" cx="-8" cy="-46" r="2.5" fill="#ffd883" />
+        <circle class="bulb" cx="9" cy="-26" r="2.5" fill="#ff7c7c" />
+        <circle class="bulb" cx="-12" cy="-20" r="2.5" fill="#ffd883" />
+        <circle class="bulb" cx="5" cy="-42" r="2.3" fill="#7cf5c2" />
+      </g>
+
+      <!-- Skřítek 3 (pohybuje se se sáňkami napříč městečkem) -->
+      <g id="elf-3" transform="translate(380, 842) scale(1.16)">
+        <ellipse cx="-16" cy="1" rx="34" ry="3.5" fill="#120508" opacity="0.5" />
+        <path d="M-48,-2 L-14,-2 C-8,-2 -6,-6 -8,-9" fill="none" stroke="#1d080d" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="-42" y1="-2" x2="-42" y2="-12" stroke="#1d080d" stroke-width="2.4" />
+        <line x1="-22" y1="-2" x2="-22" y2="-12" stroke="#1d080d" stroke-width="2.4" />
+        <rect x="-47" y="-15" width="32" height="4" rx="1.5" fill="#59282d" />
+        <rect x="-41" y="-30" width="18" height="15" rx="1.5" fill="#a22e3e" />
+        <line x1="-32" y1="-30" x2="-32" y2="-15" stroke="#f0c76e" stroke-width="2" />
+        <line x1="-10" y1="-9" x2="2" y2="-28" stroke="#d8b992" stroke-width="1.4" />
+        <path d="M-6,-6 L-6,0 L1,0 L0,-5 Z M4,-6 L4,0 L12,0 L11,-5 Z" fill="#17060a" />
+        <path d="M-10,-14 L-6,-34 L8,-34 L12,-14 Q0,-10 -10,-14 Z" fill="#2c1118" />
+        <rect x="-8" y="-22" width="17" height="3" fill="#cfa04f" />
+        <circle cx="1" cy="-41" r="7" fill="#ecc9b0" />
+        <path d="M-8,-45 C-5,-57 4,-63 -9,-67 C1,-66 7,-60 10,-45 Z" fill="#2d634d" />
+        <rect x="-8.5" y="-47" width="19" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-9" cy="-67" r="2.8" fill="#f5d58c" />
+      </g>
+
+      <!-- Skřítek 1 (chodí vlevo s dárky) -->
+      <g id="elf-1" transform="translate(290, 838) scale(1.3)">
+        <ellipse cx="1" cy="1" rx="15" ry="3.5" fill="#120508" opacity="0.55" />
+        <path d="M-8,-6 L-8,0 L-1,0 L-1,-4 L-3,-6 Z M2,-6 L2,0 L11,0 L10,-4 L6,-6 Z" fill="#17060a" />
+        <path d="M-12,-14 L-8,-35 L8,-35 L13,-14 Q0,-10 -12,-14 Z" fill="#2a1017" />
+        <rect x="-10" y="-22" width="20" height="3.2" fill="#cfa04f" />
+        <circle cx="0" cy="-42" r="7.5" fill="#ecc9b0" />
+        <path d="M-7,-44 L-12,-46 L-7,-40 Z" fill="#ecc9b0" />
+        <path d="M-9,-46 C-7,-58 2,-65 -12,-69 C-2,-68 6,-62 9,-46 Z" fill="#9a2739" />
+        <rect x="-10" y="-48" width="20" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-12" cy="-69" r="3" fill="#f5d58c" />
+        <rect x="9" y="-34" width="14" height="12" rx="1.5" fill="#a22e3e" />
+        <line x1="16" y1="-34" x2="16" y2="-22" stroke="#f0c76e" stroke-width="2" />
+        <line x1="9" y1="-28" x2="23" y2="-28" stroke="#f0c76e" stroke-width="2" />
+        <rect x="11" y="-44" width="10" height="10" rx="1.5" fill="#2d634d" />
+        <line x1="16" y1="-44" x2="16" y2="-34" stroke="#f0c76e" stroke-width="1.8" />
+        <path d="M5,-31 L14,-29" stroke="#2a1017" stroke-width="4" stroke-linecap="round" />
+      </g>
+
+      <!-- Skřítek 2 (hlídkuje vlevo s houpající se lucernou) -->
+      <g id="elf-2" transform="translate(82, 850) scale(1.22)">
+        <ellipse cx="1" cy="1" rx="14" ry="3.2" fill="#120508" opacity="0.55" />
+        <path d="M-7,-6 L-7,0 L-1,0 L-1,-4 Z M2,-6 L2,0 L10,0 L9,-4 Z" fill="#17060a" />
+        <path d="M-11,-14 L-7,-35 L7,-35 L12,-14 Q0,-11 -11,-14 Z" fill="#244b3b" />
+        <rect x="-9" y="-22" width="18" height="3" fill="#cfa04f" />
+        <circle cx="0" cy="-42" r="7.2" fill="#ecc9b0" />
+        <path d="M-9,-46 C-7,-58 3,-64 -10,-68 C0,-67 6,-61 9,-46 Z" fill="#9a2739" />
+        <rect x="-9.5" y="-48" width="19" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-10" cy="-68" r="2.8" fill="#f5d58c" />
+        <path d="M5,-32 L15,-34 L17,-56 L22,-56 L22,-50" fill="none" stroke="#1b080d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <g id="elf-2-lantern">
+          <circle class="lantern-halo" cx="22" cy="-45" r="26" fill="url(#lanternGlow)" />
+          <rect x="18" y="-50" width="8" height="10" rx="1.5" fill="#ffe18d" stroke="#240d13" stroke-width="1.2" />
+        </g>
+      </g>
+
+      <!-- Skřítek 4 (chodí vpravo s pytlem dárků) -->
+      <g id="elf-4" transform="translate(1152, 844) scale(-1.24, 1.24)">
+        <ellipse cx="0" cy="1" rx="16" ry="3.5" fill="#120508" opacity="0.55" />
+        <path d="M-18,-22 C-24,-34 -18,-50 -4,-48 C3,-47 4,-34 1,-20 C-3,-16 -13,-16 -18,-22 Z" fill="#9a2739" />
+        <path d="M-2,-47 L4,-52" stroke="#f0c76e" stroke-width="2" stroke-linecap="round" />
+        <path d="M-7,-6 L-7,0 L0,0 L0,-4 Z M3,-6 L3,0 L11,0 L10,-4 Z" fill="#17060a" />
+        <path d="M-11,-14 L-7,-35 L7,-35 L12,-14 Q0,-10 -11,-14 Z" fill="#244b3b" />
+        <rect x="-9" y="-22" width="18" height="3" fill="#cfa04f" />
+        <circle cx="1" cy="-42" r="7.2" fill="#ecc9b0" />
+        <path d="M-8,-46 C-6,-58 4,-64 -9,-68 C1,-67 7,-61 10,-46 Z" fill="#9a2739" />
+        <rect x="-8.5" y="-48" width="19" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-9" cy="-68" r="2.8" fill="#f5d58c" />
+      </g>
+
+      <!-- Skřítek 5 (u stromečku s houpající se lucernou) -->
+      <g id="elf-5" transform="translate(1238, 836) scale(1.24)">
+        <ellipse cx="1" cy="1" rx="14" ry="3.2" fill="#120508" opacity="0.55" />
+        <path d="M-7,-6 L-7,0 L-1,0 L-1,-4 Z M2,-6 L2,0 L10,0 L9,-4 Z" fill="#17060a" />
+        <path d="M-11,-14 L-7,-35 L7,-35 L12,-14 Q0,-11 -11,-14 Z" fill="#2a1017" />
+        <rect x="-9" y="-22" width="18" height="3" fill="#cfa04f" />
+        <circle cx="0" cy="-42" r="7.2" fill="#ecc9b0" />
+        <path d="M-9,-46 C-6,-58 3,-64 -11,-68 C0,-67 6,-61 9,-46 Z" fill="#2d634d" />
+        <rect x="-9.5" y="-48" width="19" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-11" cy="-68" r="2.8" fill="#f5d58c" />
+        <path d="M6,-30 L19,-32 L19,-39" fill="none" stroke="#1b080d" stroke-width="2.5" stroke-linecap="round" />
+        <g id="elf-5-lantern">
+          <circle class="lantern-halo" cx="19" cy="-43" r="26" fill="url(#lanternGlow)" />
+          <rect x="15" y="-48" width="8" height="10" rx="1.5" fill="#ffe18d" stroke="#240d13" stroke-width="1.2" />
+        </g>
+      </g>
+
+      <!-- Skřítek 6 (zcela vpravo: poskakuje a mává) -->
+      <g id="elf-6" transform="translate(1352, 840) scale(-1.28, 1.28)">
+        <ellipse cx="0" cy="1" rx="14" ry="3.2" fill="#120508" opacity="0.55" />
+        <path d="M-7,-6 L-7,0 L0,0 L0,-4 Z M3,-6 L3,0 L11,0 L10,-4 Z" fill="#17060a" />
+        <path d="M-11,-14 L-7,-35 L7,-35 L12,-14 Q0,-10 -11,-14 Z" fill="#9a2739" />
+        <rect x="-9" y="-22" width="18" height="3" fill="#cfa04f" />
+        <circle cx="0" cy="-42" r="7.2" fill="#ecc9b0" />
+        <path d="M-9,-46 C-7,-58 3,-64 -11,-68 C-1,-67 6,-61 9,-46 Z" fill="#9a2739" />
+        <rect x="-9.5" y="-48" width="19" height="4" rx="2" fill="#f0e1cb" />
+        <circle cx="-11" cy="-68" r="2.8" fill="#f5d58c" />
+        <rect x="8" y="-31" width="12" height="11" rx="1.5" fill="#2d634d" />
+        <line x1="14" y1="-31" x2="14" y2="-20" stroke="#f0c76e" stroke-width="1.8" />
+        <g id="elf-6-arm">
+          <path d="M-6,-32 L-17,-46" stroke="#9a2739" stroke-width="3.8" stroke-linecap="round" />
+          <circle cx="-18" cy="-47" r="2.6" fill="#ecc9b0" />
+        </g>
+      </g>
+
+      <!-- === SCÉNA: ZRZAVÝ NASVALENÝ KLUK ("Mám kouty") === -->
+      <g id="ginger-guy-group" transform="translate(1510, 854)" opacity="0">
+        <g id="ginger-guy-body" transform="scale(1.38)">
+          <!-- Stín -->
+          <ellipse cx="0" cy="2" rx="20" ry="4.5" fill="#120508" opacity="0.58" />
+
+          <!-- Boty a silné nohy -->
+          <path d="M-12,-4 L-12,2 L-3,2 L-3,-4 Z M3,-4 L3,2 L12,2 L12,-4 Z" fill="#170a0d" />
+          <path d="M-11,-27 L-12,-3 L-3,-3 L-2,-23 L2,-23 L3,-3 L12,-3 L11,-27 Z" fill="#26374a" stroke="#16212e" stroke-width="1.2" />
+
+          <!-- Široký nasvalený trup (V-tvar, přiléhavé tílko) -->
+          <path d="M-11,-26 L-18,-56 Q0,-61 18,-56 L11,-26 Z" fill="#1e2b27" stroke="#111917" stroke-width="1.4" />
+          <!-- Rýsování prsou a břišáků -->
+          <path d="M-12,-47 Q-6,-43 -1,-47 M1,-47 Q6,-43 12,-47" fill="none" stroke="#3c544c" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="0" y1="-44" x2="0" y2="-30" stroke="#31453e" stroke-width="1.1" />
+          <path d="M-6,-39 L6,-39 M-5,-34 L5,-34" stroke="#31453e" stroke-width="1" stroke-linecap="round" />
+          <!-- Pásek -->
+          <rect x="-11.5" y="-28" width="23" height="3.2" fill="#593524" />
+          <rect x="-2.5" y="-28.3" width="5" height="3.8" rx="0.8" fill="#d4a652" />
+
+          <!-- Levá nasvalená ruka (zatnutý biceps) -->
+          <g id="ginger-arm-left">
+            <circle cx="-19" cy="-53" r="6.2" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <path d="M-21,-52 C-31,-56 -35,-48 -28,-43 C-24,-40 -19,-44 -17,-47" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <!-- Vyklenutý biceps -->
+            <path d="M-24,-55 Q-29,-61 -33,-52" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <!-- Předloktí nahoru + pěst -->
+            <path d="M-31,-46 L-34,-63 L-27,-64 L-25,-48 Z" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="-30.5" cy="-65.5" r="4.6" fill="#ecc0a2" stroke="#8a563c" stroke-width="1.2" />
+          </g>
+
+          <!-- Pravá nasvalená ruka (zatnutý biceps) -->
+          <g id="ginger-arm-right">
+            <circle cx="19" cy="-53" r="6.2" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <path d="M21,-52 C31,-56 35,-48 28,-43 C24,-40 19,-44 17,-47" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <!-- Vyklenutý biceps -->
+            <path d="M24,-55 Q29,-61 33,-52" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" />
+            <!-- Předloktí nahoru + pěst -->
+            <path d="M31,-46 L34,-63 L27,-64 L25,-48 Z" fill="#f0c1a3" stroke="#8a563c" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="30.5" cy="-65.5" r="4.6" fill="#ecc0a2" stroke="#8a563c" stroke-width="1.2" />
+          </g>
+
+          <!-- Silný krk a trapézy -->
+          <path d="M-12,-57 L-5,-64 L5,-64 L12,-57 Z" fill="#e6b596" />
+          <rect x="-5.5" y="-67" width="11" height="9" rx="2" fill="#eec0a2" />
+
+          <!-- Hlava s jasně viditelnými kouty a zrzavými vlasy -->
+          <circle cx="-11" cy="-73" r="2.6" fill="#eec0a2" />
+          <circle cx="11" cy="-73" r="2.6" fill="#eec0a2" />
+          <ellipse cx="0" cy="-74" rx="11.5" ry="12.5" fill="#f4c7ab" stroke="#8a563c" stroke-width="1.1" />
+
+          <!-- Zrzavé vlasy tvarované s kouty (M-tvar: vyholené/ustoupené boky čela, zrzavý ostrůvek uprostřed a vlasy po stranách) -->
+          <path d="M-11.8,-73 C-12.5,-82 -9,-87 -5.5,-86.5 C-7.5,-83 -8.2,-78.5 -8.2,-74.5 L-11,-74 Z" fill="#d9581e" />
+          <path d="M11.8,-73 C12.5,-82 9,-87 5.5,-86.5 C7.5,-83 8.2,-78.5 8.2,-74.5 L11,-74 Z" fill="#d9581e" />
+          <!-- Horní zrzavý ostrůvek uprostřed mezi kouty -->
+          <path d="M-6,-86 C-3,-90 3,-90 6,-86 C4,-82 2.5,-79 0,-78.5 C-2.5,-79 -4,-82 -6,-86 Z" fill="#e36426" />
+          <path d="M-3,-88 Q0,-92 4,-87" fill="none" stroke="#f0823c" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Zrzavé obočí, oči a sebevědomý výraz -->
+          <path d="M-7.5,-75.5 L-2.5,-74.5 M7.5,-75.5 L2.5,-74.5" stroke="#b84214" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="-4.5" cy="-72.5" r="1.5" fill="#231815" />
+          <circle cx="4.5" cy="-72.5" r="1.5" fill="#231815" />
+          <!-- Pihy -->
+          <g fill="#c96f44" opacity="0.65">
+            <circle cx="-6.8" cy="-69.5" r="0.6" />
+            <circle cx="-5.2" cy="-68.8" r="0.6" />
+            <circle cx="6.8" cy="-69.5" r="0.6" />
+            <circle cx="5.2" cy="-68.8" r="0.6" />
+          </g>
+          <!-- Ústa -->
+          <path d="M-3.5,-66.5 Q0,-64 3.5,-66.5" fill="none" stroke="#6e2c22" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Komiksová bublina (nezrcadlí se, text je vždy čitelný) -->
+        <g id="ginger-speech" transform="translate(-14, -158) scale(0.01)" opacity="0">
+          <rect x="-78" y="-26" width="156" height="44" rx="14" fill="#fffaf0" stroke="#6e1d2a" stroke-width="3" />
+          <polygon points="8,18 22,31 24,18" fill="#fffaf0" stroke="#6e1d2a" stroke-width="3" stroke-linejoin="round" />
+          <polygon points="9,16 23,16 22,22" fill="#fffaf0" />
+          <text x="0" y="3" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="21" font-weight="800" fill="#231815">
+            Mám kouty
+          </text>
+        </g>
+      </g>
+
+      <!-- === SCÉNA: METEORIT, KRÁTER, PIKACHU A BLESK === -->
+
+      <!-- Kráter a rozprasklý meteorit na sněhu -->
+      <g id="meteor-crater" transform="translate(168, 832)" opacity="0">
+        <ellipse cx="0" cy="2" rx="46" ry="15" fill="url(#craterGlow)" />
+        <ellipse cx="0" cy="4" rx="34" ry="10" fill="#1a090d" stroke="#5c2d29" stroke-width="2" />
+        <polygon points="-28,2 -18,-10 -6,-4 -12,7" fill="#3a2528" stroke="#ff9a3c" stroke-width="1.2" />
+        <polygon points="8,-5 22,-11 30,2 14,7" fill="#321e21" stroke="#ff9a3c" stroke-width="1.2" />
+        <polygon points="-8,5 4,0 10,8 -4,10" fill="#462b2c" />
+      </g>
+
+      <!-- Rázová vlna při dopadu -->
+      <ellipse id="impact-ring" cx="168" cy="832" rx="12" ry="5" fill="none" stroke="#ffd875" stroke-width="4" opacity="0" />
+
+      <!-- Padající meteorit -->
+      <g id="meteor-group" opacity="0">
+        <polygon points="-6,0 140,-24 140,24" fill="url(#meteorTailGrad)" />
+        <polygon points="-4,0 92,-11 92,11" fill="#fff3b0" opacity="0.85" />
+        <circle cx="0" cy="0" r="19" fill="#ff9e3b" opacity="0.45" />
+        <polygon points="-14,-4 -8,-14 6,-12 14,-2 9,12 -6,13 -15,5" fill="#43282a" stroke="#ffae42" stroke-width="2.2" />
+        <path d="M-7,-6 L2,-2 L-3,6" fill="none" stroke="#ffcf5c" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Pikachu (vyskočí z meteoritu) -->
+      <g id="pikachu-group" transform="translate(168, 830) scale(0.01)" opacity="0">
+        <ellipse cx="0" cy="2" rx="16" ry="4" fill="#120508" opacity="0.55" />
+
+        <!-- Bleskový ocas -->
+        <g id="pikachu-tail">
+          <path d="M11,-12 L19,-16 L16,-24 L29,-31 L23,-38 L37,-46 L31,-30 L21,-26 L24,-18 L12,-10 Z"
+            fill="#f7d02c" stroke="#231815" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M11,-12 L18,-15 L16,-19 L10,-15 Z" fill="#8b4513" />
+        </g>
+
+        <!-- Tělo a tlapky -->
+        <ellipse cx="-7" cy="-2" rx="5" ry="2.6" fill="#f7d02c" stroke="#231815" stroke-width="1.2" />
+        <ellipse cx="7" cy="-2" rx="5" ry="2.6" fill="#f7d02c" stroke="#231815" stroke-width="1.2" />
+        <path d="M-13,-4 C-15,-16 -12,-28 0,-28 C12,-28 15,-16 13,-4 C9,-1 -9,-1 -13,-4 Z"
+          fill="#f7d02c" stroke="#231815" stroke-width="1.5" />
+
+        <!-- Ruce -->
+        <path d="M-11,-19 C-18,-22 -18,-14 -11,-14" fill="#f7d02c" stroke="#231815" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M11,-19 C18,-22 18,-14 11,-14" fill="#f7d02c" stroke="#231815" stroke-width="1.3" stroke-linecap="round" />
+
+        <!-- Uši s černými špičkami -->
+        <g>
+          <path d="M-9,-38 C-16,-50 -23,-58 -24,-63 C-17,-60 -10,-52 -4,-42 Z"
+            fill="#f7d02c" stroke="#231815" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M-18,-55 C-21,-59 -23,-61 -24,-63 C-19,-61 -15,-57 -13,-53 Z" fill="#1b1416" />
+
+          <path d="M9,-38 C16,-50 23,-58 24,-63 C17,-60 10,-52 4,-42 Z"
+            fill="#f7d02c" stroke="#231815" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M18,-55 C21,-59 23,-61 24,-63 C19,-61 15,-57 13,-53 Z" fill="#1b1416" />
+        </g>
+
+        <!-- Hlava -->
+        <circle cx="0" cy="-34" r="13.5" fill="#f7d02c" stroke="#231815" stroke-width="1.5" />
+
+        <!-- Oči, nos a úsměv -->
+        <circle cx="-5" cy="-36" r="2.4" fill="#1b1416" />
+        <circle cx="-4.3" cy="-36.8" r="0.9" fill="#ffffff" />
+        <circle cx="5" cy="-36" r="2.4" fill="#1b1416" />
+        <circle cx="4.3" cy="-36.8" r="0.9" fill="#ffffff" />
+        <polygon points="0,-33.5 -1.3,-32.2 1.3,-32.2" fill="#1b1416" />
+        <path d="M-3.5,-30 Q0,-27.5 3.5,-30" fill="none" stroke="#1b1416" stroke-width="1.3" stroke-linecap="round" />
+
+        <!-- Červené elektrické tvářičky -->
+        <circle cx="-9.5" cy="-31.5" r="3.3" fill="#e63946" />
+        <circle cx="9.5" cy="-31.5" r="3.3" fill="#e63946" />
+
+        <!-- Elektrické jiskry kolem Pikachua -->
+        <g id="pikachu-sparks" opacity="0" fill="none" stroke="#fff380" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="-14,-32 -24,-37 -20,-44 -29,-47" />
+          <polyline points="14,-32 24,-37 20,-44 29,-47" />
+          <polyline points="-11,-24 -21,-20 -18,-13" stroke="#6ef7ff" />
+          <polyline points="11,-24 21,-20 18,-13" stroke="#6ef7ff" />
+        </g>
+      </g>
+
+      <!-- Blesk vystřelený od Pikachua do nebe -->
+      <g id="lightning-group" opacity="0" filter="url(#boltGlow)">
+        <polyline
+          points="168,775 186,690 150,615 212,510 165,420 260,305 218,220 340,105"
+          fill="none" stroke="#5ceeff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        <polyline
+          points="212,510 340,455 445,475 565,415"
+          fill="none" stroke="#ffe77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <polyline
+          points="260,305 450,245 645,275 880,195 1110,235 1310,165"
+          fill="none" stroke="#75f4ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <polyline
+          points="165,420 92,360 40,385"
+          fill="none" stroke="#ffe77a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <polyline
+          points="168,775 186,690 150,615 212,510 165,420 260,305 218,220 340,105"
+          fill="none" stroke="#fffef0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="340" cy="105" r="24" fill="#fffef0" opacity="0.8" />
+      </g>
+
+      <!-- Záblesk oblohy při úderu blesku -->
+      <rect id="sky-flash" width="1440" height="900" fill="#fff6cc" opacity="0" />
+    </svg>
+  </div>
+
+  <!-- Padající sníh (vločky doplní script.js) -->
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero-ticket">
+      <div class="hero-ticket__top">
+        <span class="badge">JÍZDENKA Č. 24-12-2026</span>
+        <span class="badge badge--outline">LINKA: TAJNÝ JEŽÍŠEK</span>
+      </div>
+
+      <div class="hero-ticket__main">
+        <div class="hero-ticket__brand">
+          <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M24 9l3.2 9.8L37 22l-9.8 3.2L24 35l-3.2-9.8L11 22l9.8-3.2L24 9z" fill="currentColor" />
+          </svg>
+          <div>
+            <p class="eyebrow">VÁNOČNÍ DÍLNA &amp; LOSOVÁNÍ DÁRKŮ</p>
+            <h1>Tajný Ježíšek 2026</h1>
+          </div>
+        </div>
+        <p class="hero-ticket__subtitle">
+          Přidej účastníky, nastav výjimky a bezpečně rozdej tajné dárkové jízdenky.
+        </p>
+      </div>
+
+      <div class="perforation" aria-hidden="true"></div>
+
+      <section class="countdown" aria-label="Odpočet do Štědrého večera">
+        <p class="countdown__label" id="countdown-label">Odjezd k rozbalování dárků (24. 12. 2026 v 18:00)</p>
+        <div class="countdown__grid" id="countdown-grid">
+          <div class="countdown__unit">
+            <span class="countdown__value" id="cd-days">00</span>
+            <span class="countdown__name" id="cd-days-label">dní</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="cd-hours">00</span>
+            <span class="countdown__name" id="cd-hours-label">hodin</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="cd-minutes">00</span>
+            <span class="countdown__name" id="cd-minutes-label">minut</span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__value" id="cd-seconds">00</span>
+            <span class="countdown__name" id="cd-seconds-label">sekund</span>
+          </div>
+        </div>
+        <p class="countdown__done" id="countdown-done" hidden>
+          Štědrý večer je tady! Krásné Vánoce a radost z dárků.
+        </p>
+      </section>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <div class="workspace-grid">
+        <!-- Správa účastníků -->
+        <section class="ticket-panel" aria-labelledby="participants-title">
+          <div class="ticket-panel__head">
+            <div>
+              <p class="eyebrow">KROK 01 · SEZNAM CESTUJÍCÍCH</p>
+              <h2 id="participants-title">Účastníci</h2>
+            </div>
+            <span class="count-pill" id="participant-count">0 účastníků</span>
+          </div>
+
+          <form class="inline-form" id="participant-form" novalidate>
+            <label class="sr-only" for="participant-name">Jméno účastníka</label>
+            <input
+              type="text"
+              id="participant-name"
+              placeholder="Např. Anna, Tomáš, Babička..."
+              maxlength="40"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn--primary">Přidat</button>
+          </form>
+
+          <p class="form-msg" id="participant-msg" role="status" aria-live="polite" hidden></p>
+
+          <ul class="participant-chips" id="participant-list"></ul>
+          <p class="empty-note" id="participant-empty">
+            Zatím tu nikdo není. Přidej alespoň 3 účastníky, ať můžeme losovat.
+          </p>
+        </section>
+
+        <!-- Nastavení výjimek -->
+        <section class="ticket-panel" aria-labelledby="exclusions-title">
+          <div class="ticket-panel__head">
+            <div>
+              <p class="eyebrow">KROK 02 · ZAKÁZANÉ DVOJICE</p>
+              <h2 id="exclusions-title">Výjimky</h2>
+            </div>
+            <span class="count-pill" id="exclusion-count">0 výjimek</span>
+          </div>
+
+          <form class="exclusion-form" id="exclusion-form" novalidate>
+            <div class="exclusion-form__fields">
+              <div class="field">
+                <label for="exclusion-giver">Kdo losuje</label>
+                <select id="exclusion-giver"></select>
+              </div>
+              <div class="field">
+                <label for="exclusion-receiver">Nesmí vylosovat</label>
+                <select id="exclusion-receiver"></select>
+              </div>
+            </div>
+
+            <div class="exclusion-form__actions">
+              <label class="checkbox-label">
+                <input type="checkbox" id="exclusion-mutual">
+                <span>Zakázat oboustranně</span>
+              </label>
+              <button type="submit" class="btn btn--pine" id="exclusion-submit">Přidat výjimku</button>
+            </div>
+          </form>
+
+          <p class="hint-note" id="exclusion-hint" hidden>
+            Přidej alespoň 2 účastníky, aby šlo nastavit zakázané dvojice.
+          </p>
+          <p class="form-msg" id="exclusion-msg" role="status" aria-live="polite" hidden></p>
+
+          <ul class="item-list" id="exclusion-list"></ul>
+          <p class="empty-note" id="exclusion-empty">
+            Žádné výjimky nejsou nastavené. Platí jen to, že nikdo nevylosuje sám sebe.
+          </p>
+        </section>
+      </div>
+
+      <!-- Losování dvojic -->
+      <section class="ticket-panel ticket-panel--draw" aria-labelledby="draw-title">
+        <div class="ticket-panel__head">
+          <div>
+            <p class="eyebrow">KROK 03 · VYPRAVENÍ LOSOVACÍHO EXPRESU</p>
+            <h2 id="draw-title">Losování dvojic</h2>
+          </div>
+          <span class="count-pill" id="draw-status-pill">Nelosováno</span>
+        </div>
+
+        <div class="draw-controls">
+          <p class="draw-summary" id="draw-summary"></p>
+          <div class="draw-buttons">
+            <button type="button" class="btn btn--gold" id="draw-run-btn">Vylosovat dvojice</button>
+            <button type="button" class="btn btn--ghost" id="draw-reset-btn" hidden>Zrušit losování</button>
+          </div>
+        </div>
+
+        <p class="form-msg" id="draw-msg" role="status" aria-live="polite" hidden></p>
+
+        <div class="draw-stamp" id="draw-stamp" hidden>
+          <div class="draw-stamp__meta">
+            <span class="draw-stamp__code" id="draw-code">LOS: EXP-2026-0000</span>
+            <span class="draw-stamp__time" id="draw-time"></span>
+          </div>
+          <p class="draw-stamp__text" id="draw-stamp-text"></p>
+        </div>
+      </section>
+
+      <!-- Bezpečné odhalení dárkové jízdenky -->
+      <section class="ticket-panel ticket-panel--reveal" id="reveal-section" aria-labelledby="reveal-title" hidden>
+        <div class="ticket-panel__head">
+          <div>
+            <p class="eyebrow">KROK 04 · VÝDEJ TAJNÝCH JÍZDENEK</p>
+            <h2 id="reveal-title">Bezpečné odhalení</h2>
+          </div>
+          <span class="count-pill" id="reveal-progress-pill">0 / 0 vyzvednuto</span>
+        </div>
+
+        <div class="reveal-progress">
+          <div class="reveal-progress__bar" aria-hidden="true">
+            <div class="reveal-progress__fill" id="reveal-progress-fill"></div>
+          </div>
+          <ul class="status-chips" id="reveal-status-list" aria-label="Stav vyzvednutí jízdenek"></ul>
+        </div>
+
+        <!-- Výběr účastníka -->
+        <div class="reveal-picker" id="reveal-picker">
+          <p class="reveal-intro">
+            Vyber své jméno, ujisti se, že se ti nikdo nedívá přes rameno, a krátce podrž tlačítko pro odhalení.
+          </p>
+
+          <div class="reveal-picker__controls">
+            <div class="field">
+              <label for="reveal-select">Kdo jsi?</label>
+              <select id="reveal-select"></select>
+            </div>
+
+            <button type="button" class="btn btn--hold" id="reveal-hold-btn" disabled>
+              <span class="btn--hold__fill" aria-hidden="true"></span>
+              <span class="btn--hold__text">Podrž pro odhalení</span>
+            </button>
+          </div>
+
+          <p class="form-msg" id="reveal-msg" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <!-- Samostatná dárková kartička / jízdenka -->
+        <article class="gift-ticket" id="reveal-card" aria-live="polite" hidden>
+          <div class="gift-ticket__top">
+            <span>TAJNÁ DÁRKOVÁ JÍZDENKA</span>
+            <span class="gift-ticket__code" id="reveal-ticket-code">EXP-00-000</span>
+          </div>
+
+          <div class="gift-ticket__body">
+            <p class="gift-ticket__meta">
+              Cestující: <strong id="reveal-giver"></strong>
+            </p>
+            <p class="gift-ticket__prompt">Letos naděluješ dárek osobě:</p>
+
+            <div class="gift-ticket__target">
+              <svg class="gift-icon" viewBox="0 0 36 36" aria-hidden="true">
+                <rect x="6" y="15" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                <rect x="4" y="10" width="28" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <line x1="18" y1="10" x2="18" y2="31" stroke="currentColor" stroke-width="2" />
+                <path d="M18 10 C15 4 9 5 11 10 M18 10 C21 4 27 5 25 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <p class="gift-ticket__recipient" id="reveal-receiver"></p>
+            </div>
+
+            <p class="gift-ticket__note">
+              Jméno si zapamatuj nebo si zkopíruj tajný vzkaz a jízdenku hned skryj pro dalšího účastníka.
+            </p>
+          </div>
+
+          <div class="perforation gift-ticket__perforation" aria-hidden="true"></div>
+
+          <div class="gift-ticket__actions">
+            <button type="button" class="btn btn--pine" id="reveal-copy-btn">Zkopírovat vzkaz</button>
+            <button type="button" class="btn btn--primary" id="reveal-hide-btn">Skrýt výsledek pro dalšího</button>
+          </div>
+
+          <p class="form-msg" id="reveal-copy-msg" role="status" aria-live="polite" hidden></p>
+        </article>
+      </section>
+
+      <!-- Pravidla výměny dárků -->
+      <section class="ticket-panel ticket-panel--rules" aria-labelledby="rules-title">
+        <div class="ticket-panel__head">
+          <div>
+            <p class="eyebrow">PŘEPRAVNÍ ŘÁD · VÁNOČNÍ EXPRES</p>
+            <h2 id="rules-title">Pravidla výměny dárků</h2>
+          </div>
+          <span class="count-pill">3 zásady</span>
+        </div>
+
+        <div class="rules-content">
+          <p>
+            <strong>Tajemství až do rozbalení:</strong> Každý účastník po vylosování vybere jen své vlastní jméno, krátce podrží tlačítko pro odhalení a po zapamatování či zkopírování vzkazu svou jízdenku okamžitě skryje. Koho jste si vylosovali, zůstává přísným tajemstvím až do Štědrého večera.
+          </p>
+          <p>
+            <strong>Rozpočet a originalita:</strong> Před nákupem se společně domluvte na férovém cenovém stropu (například 300 až 500 Kč), aby všechny dárky měly srovnatelnou hodnotu. Mnohem víc než cena potěší nápad, ruční výroba nebo osobní detail spojený s obdarovaným.
+          </p>
+          <p>
+            <strong>Označení a předání pod stromečkem:</strong> Zabalte dárek tak, aby na jmenovce bylo čitelně uvedeno jméno příjemce, ale nikdy ne jméno dárce. Pokud si nejste jistí vkusem, zkuste se nenápadně zeptat ostatních a přidejte krátké vánoční přání.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span><strong>Autor:</strong> Jakub Eliášek · 2026</span>
+        <span class="site-footer__sep" aria-hidden="true">|</span>
+        <span><strong>AI nástroj:</strong> Gemini</span>
+        <span class="site-footer__sep" aria-hidden="true">|</span>
+        <span><strong>Počet promptů:</strong> cca 9</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

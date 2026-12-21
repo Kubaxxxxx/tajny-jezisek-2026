@@ -1,0 +1,1056 @@
+:root {
+  --bg-deep: #14060b;
+  --bg-wine: #2c0f17;
+  --paper: #f6efe2;
+  --paper-dark: #ebe0cc;
+  --ink: #231815;
+  --ink-muted: #66544c;
+  --accent-wine: #6e1d2a;
+  --accent-pine: #1f4033;
+  --accent-gold: #b8893c;
+  --border: #d5c5a8;
+  --danger: #9e2a2b;
+  --success: #1f5439;
+
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+
+  --radius: 14px;
+  --shadow: 0 18px 40px rgba(10, 3, 5, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-deep);
+  line-height: 1.5;
+  padding: 24px 16px 210px;
+}
+
+/* Fixní SVG pozadí s vánočním městečkem, skřítky, Pikachuem a polární září */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bg-scene.is-shaking svg {
+  animation: impactShake 0.42s ease-out;
+}
+
+@keyframes impactShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 4px); }
+  40% { transform: translate(6px, -4px); }
+  60% { transform: translate(-4px, 2px); }
+  80% { transform: translate(3px, -2px); }
+}
+
+/* Polární záře */
+.aurora-layer {
+  opacity: 0;
+  transition: opacity 2.2s ease-in-out;
+}
+
+.bg-scene.is-aurora-active .aurora-layer {
+  opacity: 0.92;
+}
+
+.aurora-ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bg-scene.is-aurora-active .aurora-ribbon--1 {
+  animation: auroraFlow1 11s ease-in-out infinite alternate;
+}
+
+.bg-scene.is-aurora-active .aurora-ribbon--2 {
+  animation: auroraFlow2 14s ease-in-out infinite alternate;
+}
+
+.bg-scene.is-aurora-active .aurora-ribbon--3 {
+  animation: auroraFlow1 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auroraFlow1 {
+  0% { transform: translate(-28px, 6px) scaleY(0.92); opacity: 0.78; }
+  50% { transform: translate(16px, -12px) scaleY(1.08); opacity: 1; }
+  100% { transform: translate(34px, 4px) scaleY(0.96); opacity: 0.85; }
+}
+
+@keyframes auroraFlow2 {
+  0% { transform: translate(26px, -8px) scaleY(1.05); opacity: 0.72; }
+  50% { transform: translate(-22px, 10px) scaleY(0.94); opacity: 0.95; }
+  100% { transform: translate(-36px, -6px) scaleY(1.1); opacity: 0.82; }
+}
+
+/* Rozsvícení celého městečka po blesku */
+.town-bright-glow {
+  opacity: 0;
+  transition: opacity 1.1s ease-out;
+}
+
+.bg-scene.is-town-lit .town-bright-glow {
+  opacity: 1;
+}
+
+.win,
+.bulb {
+  opacity: 0.55;
+  transition: fill 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+}
+
+.bg-scene.is-town-lit .win {
+  opacity: 1;
+  fill: #fff3a8;
+  filter: drop-shadow(0 0 8px #ffd45e);
+  animation: warmFlicker 3.5s ease-in-out infinite alternate;
+}
+
+.bg-scene.is-town-lit .bulb {
+  opacity: 1;
+  filter: drop-shadow(0 0 7px #ffe580);
+  animation: warmFlicker 2.6s ease-in-out infinite alternate;
+}
+
+.bg-scene.is-town-lit .roof-snow {
+  stroke: #f6efe0;
+  filter: drop-shadow(0 0 5px rgba(105, 245, 200, 0.35));
+}
+
+/* Padající sníh */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f5ead8 65%, rgba(255, 255, 255, 0) 100%);
+  opacity: var(--opacity);
+  animation: snowFall var(--duration) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift) * -0.5), 105vh, 0);
+  }
+}
+
+/* Animace oblohy, světel a kouře */
+.star--1 {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.star--2 {
+  animation: twinkle 4.8s ease-in-out infinite 1.2s;
+}
+
+.star--3 {
+  animation: twinkle 5.4s ease-in-out infinite 2.1s;
+}
+
+.lantern-halo {
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+.smoke--1 {
+  animation: smokeRise 7s ease-in-out infinite;
+}
+
+.smoke--2 {
+  animation: smokeRise 9s ease-in-out infinite 2.4s;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes warmFlicker {
+  0% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(0); opacity: 0.28; }
+  100% { transform: translateY(-28px); opacity: 0; }
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Hlavní jízdenka v hlavičce */
+.hero-ticket {
+  background-color: var(--paper);
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  background-color: var(--accent-wine);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.badge--outline {
+  border: 1px solid rgba(246, 239, 226, 0.45);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.hero-ticket__main {
+  padding: 28px 24px 22px;
+}
+
+.hero-ticket__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.emblem {
+  width: 52px;
+  height: 52px;
+  color: var(--accent-wine);
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  color: var(--accent-pine);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.hero-ticket__subtitle {
+  margin: 14px 0 0;
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+/* Perforace s výřezy na okrajích */
+.perforation {
+  position: relative;
+  border-top: 2px dashed var(--border);
+  margin: 0 18px;
+}
+
+.perforation::before,
+.perforation::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-wine);
+}
+
+.perforation::before {
+  left: -32px;
+}
+
+.perforation::after {
+  right: -32px;
+}
+
+/* Odpočet ve stylu nádražní tabule */
+.countdown {
+  padding: 20px 24px 26px;
+  background-color: var(--paper-dark);
+}
+
+.countdown__label {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.countdown__unit {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.countdown__value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: #f3d08b;
+  line-height: 1.1;
+}
+
+.countdown__name {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #d9cbb8;
+}
+
+.countdown__done {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-pine);
+}
+
+/* Pracovní sekce */
+.workspace {
+  margin-top: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ticket-panel {
+  background-color: rgba(246, 239, 226, 0.94);
+  border: 1.5px solid var(--accent-gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.workspace-grid .ticket-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px dashed var(--border);
+}
+
+.count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background-color: var(--paper-dark);
+  color: var(--accent-wine);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.count-pill--ready {
+  background-color: rgba(31, 84, 57, 0.14);
+  color: var(--success);
+  border-color: rgba(31, 84, 57, 0.35);
+}
+
+/* Formuláře */
+.inline-form {
+  display: flex;
+  gap: 10px;
+}
+
+.inline-form input[type="text"],
+.field select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background-color: #fffaf2;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inline-form input[type="text"]:focus,
+.field select:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(184, 137, 60, 0.22);
+}
+
+.field select:disabled {
+  background-color: var(--paper-dark);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.exclusion-form {
+  display: grid;
+  gap: 12px;
+}
+
+.exclusion-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.exclusion-form__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-pine);
+  cursor: pointer;
+}
+
+/* Tlačítka */
+.btn {
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background-color: var(--accent-wine);
+  color: var(--paper);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: #561520;
+}
+
+.btn--pine {
+  background-color: var(--accent-pine);
+  color: var(--paper);
+}
+
+.btn--pine:hover:not(:disabled) {
+  background-color: #163025;
+}
+
+.btn--gold {
+  background-color: var(--accent-gold);
+  color: #1f140d;
+}
+
+.btn--gold:hover:not(:disabled) {
+  background-color: #a3762e;
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--ink-muted);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background-color: var(--paper-dark);
+  color: var(--ink);
+}
+
+.btn--remove {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--danger);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+}
+
+.btn--remove:hover {
+  background-color: rgba(158, 42, 43, 0.08);
+  border-color: var(--danger);
+}
+
+/* Hlášky */
+.form-msg {
+  margin: 10px 0 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.form-msg--error {
+  background-color: rgba(158, 42, 43, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(158, 42, 43, 0.3);
+}
+
+.form-msg--success {
+  background-color: rgba(31, 84, 57, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(31, 84, 57, 0.3);
+}
+
+.hint-note,
+.empty-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--paper-dark);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+/* Kompaktní štítky účastníků */
+.participant-chips {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0 4px 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  max-height: 210px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--paper-dark);
+}
+
+.participant-chips:empty {
+  display: none;
+}
+
+.participant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 8px 6px 12px;
+  background-color: #fffaf2;
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent-gold);
+  border-radius: 9px;
+}
+
+.participant-chip__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.participant-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--danger);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.participant-chip__remove:hover {
+  background-color: rgba(158, 42, 43, 0.1);
+  border-color: var(--danger);
+}
+
+/* Seznam výjimek */
+.item-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0 4px 0 0;
+  display: grid;
+  gap: 7px;
+  max-height: 210px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--paper-dark);
+}
+
+.item-list:empty {
+  display: none;
+}
+
+.participant-chips::-webkit-scrollbar,
+.item-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.participant-chips::-webkit-scrollbar-track,
+.item-list::-webkit-scrollbar-track {
+  background-color: var(--paper-dark);
+  border-radius: 999px;
+}
+
+.participant-chips::-webkit-scrollbar-thumb,
+.item-list::-webkit-scrollbar-thumb {
+  background-color: var(--accent-gold);
+  border-radius: 999px;
+}
+
+.item-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  background-color: #fffaf2;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 9px;
+}
+
+.item-list__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+
+.pair-arrow {
+  font-family: var(--font-mono);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Sekce losování */
+.draw-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.draw-summary {
+  margin: 0;
+  color: var(--ink-muted);
+  max-width: 56ch;
+}
+
+.draw-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.draw-stamp {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background-color: #fffaf2;
+  border: 1.5px dashed var(--accent-pine);
+  border-radius: 10px;
+}
+
+.draw-stamp__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-pine);
+  font-weight: 700;
+}
+
+.draw-stamp__time {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.draw-stamp__text {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+/* Sekce bezpečného odhalení */
+.reveal-progress {
+  margin-bottom: 18px;
+}
+
+.reveal-progress__bar {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--paper-dark);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.reveal-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-pine), var(--accent-gold));
+  transition: width 0.3s ease;
+}
+
+.status-chips {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--paper-dark);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+.status-chip--done {
+  background-color: rgba(31, 84, 57, 0.12);
+  border-color: rgba(31, 84, 57, 0.35);
+  color: var(--success);
+}
+
+.reveal-intro {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+}
+
+.reveal-picker__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+/* Tlačítko Podrž pro odhalení */
+.btn--hold {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--accent-wine);
+  color: var(--paper);
+  border-color: var(--accent-gold);
+  min-width: 210px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.btn--hold__fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background-color: var(--accent-gold);
+  transition: width 0.15s ease;
+}
+
+.btn--hold.is-holding .btn--hold__fill {
+  width: 100%;
+  transition: width 0.75s linear;
+}
+
+.btn--hold__text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn--hold.is-holding {
+  color: #1f140d;
+}
+
+/* Dárková kartička / jízdenka */
+.gift-ticket {
+  margin-top: 8px;
+  background-color: #fffaf2;
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(35, 24, 21, 0.14);
+  animation: ticketSlideIn 0.28s ease-out;
+}
+
+@keyframes ticketSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gift-ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 20px;
+  background-color: var(--accent-pine);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.gift-ticket__code {
+  color: #f3d08b;
+  font-weight: 700;
+}
+
+.gift-ticket__body {
+  padding: 22px 20px 18px;
+  text-align: center;
+}
+
+.gift-ticket__meta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.gift-ticket__prompt {
+  margin: 12px 0 10px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-wine);
+  font-weight: 700;
+}
+
+.gift-ticket__target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background-color: var(--paper-dark);
+  border: 1.5px dashed var(--accent-gold);
+  border-radius: 12px;
+  max-width: 100%;
+}
+
+.gift-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent-wine);
+  flex-shrink: 0;
+}
+
+.gift-ticket__recipient {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.gift-ticket__note {
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.gift-ticket__perforation::before,
+.gift-ticket__perforation::after {
+  background-color: var(--paper);
+}
+
+.gift-ticket__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  background-color: var(--paper-dark);
+}
+
+.gift-ticket .form-msg {
+  margin: 0 20px 18px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  body {
+    padding-bottom: 160px;
+  }
+
+  .hero-ticket__top,
+  .hero-ticket__main,
+  .countdown,
+  .ticket-panel {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .countdown__grid,
+  .exclusion-form__fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inline-form,
+  .gift-ticket__actions {
+    flex-direction: column;
+  }
+
+  .reveal-picker__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .btn--hold {
+    width: 100%;
+  }
+}
